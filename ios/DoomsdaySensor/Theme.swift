@@ -1,6 +1,6 @@
 import SwiftUI
 
-enum HaggleTheme {
+enum DoomsdayTheme {
     // Web uses: background #0a0a0a and orange accent (landing uses #ff6b35).
     static let bg = Color(red: 10/255, green: 10/255, blue: 10/255)
     static let card = Color(red: 23/255, green: 23/255, blue: 23/255) // ~neutral-900
@@ -32,17 +32,17 @@ enum HaggleTheme {
     }
 }
 
-struct HaggleCard<Content: View>: View {
+struct DoomsdayCard<Content: View>: View {
     let content: Content
     init(@ViewBuilder content: () -> Content) { self.content = content() }
 
     var body: some View {
         content
             .padding(16)
-            .background(HaggleTheme.card)
+            .background(DoomsdayTheme.card)
             .overlay(
                 RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .stroke(HaggleTheme.cardBorder, lineWidth: 1)
+                    .stroke(DoomsdayTheme.cardBorder, lineWidth: 1)
             )
             .cornerRadius(22)
     }

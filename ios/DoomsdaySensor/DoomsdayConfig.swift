@@ -1,6 +1,6 @@
 import Foundation
 
-enum HaggleConfig {
+enum DoomsdayConfig {
     // MARK: - Presage
     // Replace with your Presage API key.
     static let presageApiKey = "9ZG0RkIAb85TpDRLFjghV1pZlMhvmzwZ7J3QzYtc"

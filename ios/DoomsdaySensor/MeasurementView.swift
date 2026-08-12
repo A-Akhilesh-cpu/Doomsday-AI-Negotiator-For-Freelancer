@@ -6,7 +6,7 @@ import SmartSpectraSwiftSDK
 #endif
 
 struct MeasurementView: View {
-    @ObservedObject var haggleManager: HaggleManager
+    @ObservedObject var DoomsdayManager: DoomsdayManager
     @State private var debugTimer: Timer?
 
 #if canImport(SmartSpectraSwiftSDK)
@@ -14,8 +14,8 @@ struct MeasurementView: View {
     @ObservedObject var vitalsProcessor = SmartSpectraVitalsProcessor.shared
 #endif
 
-    init(haggleManager: HaggleManager) {
-        self.haggleManager = haggleManager
+    init(DoomsdayManager: DoomsdayManager) {
+        self.DoomsdayManager = DoomsdayManager
     }
 
     var body: some View {
@@ -27,26 +27,26 @@ struct MeasurementView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Biometric Source")
                                 .font(.caption)
-                                .foregroundColor(HaggleTheme.textSecondary)
-                            Text(haggleManager.sessionId)
-                                .font(HaggleTheme.monoFont(size: 10))
-                                .foregroundColor(HaggleTheme.textSecondary.opacity(0.6))
+                                .foregroundColor(DoomsdayTheme.textSecondary)
+                            Text(DoomsdayManager.sessionId)
+                                .font(DoomsdayTheme.monoFont(size: 10))
+                                .foregroundColor(DoomsdayTheme.textSecondary.opacity(0.6))
                                 .lineLimit(1)
                         }
                         Spacer()
                         
                         HStack(spacing: 6) {
                             Circle()
-                                .fill(haggleManager.isConnected ? Color.green : Color.red)
+                                .fill(DoomsdayManager.isConnected ? Color.green : Color.red)
                                 .frame(width: 8, height: 8)
-                            Text(haggleManager.isConnected ? "iPhone" : "Offline")
+                            Text(DoomsdayManager.isConnected ? "iPhone" : "Offline")
                                 .font(.caption2)
                                 .fontWeight(.medium)
-                                .foregroundColor(haggleManager.isConnected ? Color.green : Color.red)
+                                .foregroundColor(DoomsdayManager.isConnected ? Color.green : Color.red)
                         }
                         .padding(.horizontal, 10)
                         .padding(.vertical, 4)
-                        .background(haggleManager.isConnected ? Color.green.opacity(0.15) : Color.red.opacity(0.15))
+                        .background(DoomsdayManager.isConnected ? Color.green.opacity(0.15) : Color.red.opacity(0.15))
                         .clipShape(Capsule())
                     }
                     .padding(.top, geometry.safeAreaInsets.top > 0 ? 20 : 40)
@@ -54,17 +54,17 @@ struct MeasurementView: View {
                     
                     // Status indicator for camera/data collection
 #if canImport(SmartSpectraSwiftSDK)
-                    HaggleCard {
+                    DoomsdayCard {
                         HStack(spacing: 12) {
                             Image(systemName: "camera.fill")
-                                .foregroundColor(HaggleTheme.textSecondary)
+                                .foregroundColor(DoomsdayTheme.textSecondary)
                                 .font(.title3)
                             
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("Biometric Monitoring")
                                     .font(.caption)
                                     .fontWeight(.medium)
-                                    .foregroundColor(HaggleTheme.textPrimary)
+                                    .foregroundColor(DoomsdayTheme.textPrimary)
                                 
                                 if let buffer = sdk.metricsBuffer, !buffer.pulse.rate.isEmpty {
                                     HStack(spacing: 4) {
@@ -81,7 +81,7 @@ struct MeasurementView: View {
                                             .scaleEffect(0.7)
                                         Text("Initializing camera...")
                                             .font(.caption2)
-                                            .foregroundColor(HaggleTheme.textSecondary)
+                                            .foregroundColor(DoomsdayTheme.textSecondary)
                                     }
                                 }
                             }
@@ -93,12 +93,12 @@ struct MeasurementView: View {
 #endif
 
                     // Stress Level (matches web exactly)
-                    HaggleCard {
+                    DoomsdayCard {
                         VStack(alignment: .leading, spacing: 12) {
                             HStack {
                                 Text("Stress Level")
                                     .font(.caption)
-                                    .foregroundColor(HaggleTheme.textSecondary)
+                                    .foregroundColor(DoomsdayTheme.textSecondary)
                                 Spacer()
                                 Text(stressTrendLabel)
                                     .font(.caption2)
@@ -110,12 +110,12 @@ struct MeasurementView: View {
                                     .clipShape(Capsule())
                             }
                             
-                            Text("\(haggleManager.stressScore)%")
+                            Text("\(DoomsdayManager.stressScore)%")
                                 .font(.system(size: 48, weight: .bold))
-                                .foregroundColor(HaggleTheme.textPrimary)
+                                .foregroundColor(DoomsdayTheme.textPrimary)
                             
                             // Gradient progress bar
-                            let progress = Double(haggleManager.stressScore) / 100.0
+                            let progress = Double(DoomsdayManager.stressScore) / 100.0
                             GeometryReader { geo in
                                 ZStack(alignment: .leading) {
                                     RoundedRectangle(cornerRadius: 8)
@@ -125,7 +125,7 @@ struct MeasurementView: View {
                                     RoundedRectangle(cornerRadius: 8)
                                         .fill(
                                             LinearGradient(
-                                                colors: [HaggleTheme.ok, HaggleTheme.warn, HaggleTheme.danger],
+                                                colors: [DoomsdayTheme.ok, DoomsdayTheme.warn, DoomsdayTheme.danger],
                                                 startPoint: .leading,
                                                 endPoint: .trailing
                                             )
@@ -135,22 +135,22 @@ struct MeasurementView: View {
                             }
                             .frame(height: 12)
                             
-                                if haggleManager.isBaselineBuilding {
+                                if DoomsdayManager.isBaselineBuilding {
                                     HStack(spacing: 6) {
                                         ProgressView()
                                             .scaleEffect(0.7)
-                                        Text("Calibrating · \(haggleManager.baselineProgressText)")
+                                        Text("Calibrating · \(DoomsdayManager.baselineProgressText)")
                                             .font(.caption2)
-                                            .foregroundColor(HaggleTheme.textSecondary)
+                                            .foregroundColor(DoomsdayTheme.textSecondary)
                                     }
                                 } else {
                                     HStack(spacing: 6) {
                                         Image(systemName: "checkmark.circle.fill")
-                                            .foregroundColor(HaggleTheme.ok)
+                                            .foregroundColor(DoomsdayTheme.ok)
                                             .font(.caption2)
                                         Text("Baseline established")
                                             .font(.caption2)
-                                            .foregroundColor(HaggleTheme.ok)
+                                            .foregroundColor(DoomsdayTheme.ok)
                                     }
                                 }
                         }
@@ -159,22 +159,22 @@ struct MeasurementView: View {
                     .padding(.horizontal, 20)
 
                     // Your Vitals (matches web exactly)
-                    HaggleCard {
+                    DoomsdayCard {
                         VStack(alignment: .leading, spacing: 16) {
                             Text("Your Vitals")
                                 .font(.caption)
-                                .foregroundColor(HaggleTheme.textSecondary)
+                                .foregroundColor(DoomsdayTheme.textSecondary)
                             
                             // Heart Rate
                             VStack(alignment: .leading, spacing: 8) {
                                 HStack {
                                     Text("Heart Rate")
                                         .font(.caption)
-                                        .foregroundColor(HaggleTheme.textSecondary)
+                                        .foregroundColor(DoomsdayTheme.textSecondary)
                                     Spacer()
-                                    Text("\(Int(haggleManager.heartRate)) bpm")
-                                        .font(HaggleTheme.monoFont(size: 13))
-                                        .foregroundColor(HaggleTheme.textPrimary)
+                                    Text("\(Int(DoomsdayManager.heartRate)) bpm")
+                                        .font(DoomsdayTheme.monoFont(size: 13))
+                                        .foregroundColor(DoomsdayTheme.textPrimary)
                                 }
                                 
                                 GeometryReader { geo in
@@ -185,7 +185,7 @@ struct MeasurementView: View {
                                         
                                         RoundedRectangle(cornerRadius: 999)
                                             .fill(Color.red)
-                                            .frame(width: min(geo.size.width * (haggleManager.heartRate / 120.0), geo.size.width), height: 6)
+                                            .frame(width: min(geo.size.width * (DoomsdayManager.heartRate / 120.0), geo.size.width), height: 6)
                                     }
                                 }
                                 .frame(height: 6)
@@ -196,14 +196,14 @@ struct MeasurementView: View {
                                 HStack {
                                     Text("Breathing Rate")
                                         .font(.caption)
-                                        .foregroundColor(HaggleTheme.textSecondary)
+                                        .foregroundColor(DoomsdayTheme.textSecondary)
                                     Spacer()
-                                    Text("\(Int(haggleManager.breathingRate))")
-                                        .font(HaggleTheme.monoFont(size: 13))
-                                        .foregroundColor(HaggleTheme.textPrimary)
+                                    Text("\(Int(DoomsdayManager.breathingRate))")
+                                        .font(DoomsdayTheme.monoFont(size: 13))
+                                        .foregroundColor(DoomsdayTheme.textPrimary)
                                     Text("/min")
                                         .font(.caption2)
-                                        .foregroundColor(HaggleTheme.textSecondary)
+                                        .foregroundColor(DoomsdayTheme.textSecondary)
                                 }
                                 
                                 GeometryReader { geo in
@@ -214,7 +214,7 @@ struct MeasurementView: View {
                                         
                                         RoundedRectangle(cornerRadius: 999)
                                             .fill(Color.blue)
-                                            .frame(width: min(geo.size.width * (haggleManager.breathingRate / 25.0), geo.size.width), height: 6)
+                                            .frame(width: min(geo.size.width * (DoomsdayManager.breathingRate / 25.0), geo.size.width), height: 6)
                                     }
                                 }
                                 .frame(height: 6)
@@ -222,26 +222,26 @@ struct MeasurementView: View {
                             
 #if canImport(SmartSpectraSwiftSDK)
                             // Breathing Amplitude (Depth)
-                            if haggleManager.breathingAmplitude > 0 {
+                            if DoomsdayManager.breathingAmplitude > 0 {
                                 VStack(alignment: .leading, spacing: 8) {
                                     HStack {
                                         Text("Breathing Depth")
                                             .font(.caption)
-                                            .foregroundColor(HaggleTheme.textSecondary)
+                                            .foregroundColor(DoomsdayTheme.textSecondary)
                                         Spacer()
-                                        Text("\(Int(haggleManager.breathingAmplitude))")
-                                            .font(HaggleTheme.monoFont(size: 13))
-                                            .foregroundColor(HaggleTheme.textPrimary)
+                                        Text("\(Int(DoomsdayManager.breathingAmplitude))")
+                                            .font(DoomsdayTheme.monoFont(size: 13))
+                                            .foregroundColor(DoomsdayTheme.textPrimary)
                                         
                                         // Visual indicator for shallow breathing (stress signal)
-                                        if haggleManager.breathingAmplitude < 50 {
+                                        if DoomsdayManager.breathingAmplitude < 50 {
                                             Text("SHALLOW")
                                                 .font(.caption2)
                                                 .fontWeight(.medium)
-                                                .foregroundColor(HaggleTheme.warn)
+                                                .foregroundColor(DoomsdayTheme.warn)
                                                 .padding(.horizontal, 6)
                                                 .padding(.vertical, 2)
-                                                .background(HaggleTheme.warn.opacity(0.15))
+                                                .background(DoomsdayTheme.warn.opacity(0.15))
                                                 .clipShape(Capsule())
                                         }
                                     }
@@ -254,7 +254,7 @@ struct MeasurementView: View {
                                             
                                             RoundedRectangle(cornerRadius: 999)
                                                 .fill(Color.cyan)
-                                                .frame(width: min(geo.size.width * (haggleManager.breathingAmplitude / 100.0), geo.size.width), height: 6)
+                                                .frame(width: min(geo.size.width * (DoomsdayManager.breathingAmplitude / 100.0), geo.size.width), height: 6)
                                         }
                                     }
                                     .frame(height: 6)
@@ -262,7 +262,7 @@ struct MeasurementView: View {
                             }
                             
                             // Face activity indicators
-                            if haggleManager.isTalking {
+                            if DoomsdayManager.isTalking {
                                 Divider()
                                     .background(Color.white.opacity(0.1))
                                     .padding(.vertical, 4)
@@ -284,7 +284,7 @@ struct MeasurementView: View {
                                     
                                     Text("Active engagement detected")
                                         .font(.caption2)
-                                        .foregroundColor(HaggleTheme.textSecondary.opacity(0.8))
+                                        .foregroundColor(DoomsdayTheme.textSecondary.opacity(0.8))
                                     
                                     Spacer()
                                 }
@@ -296,19 +296,19 @@ struct MeasurementView: View {
                     .padding(.horizontal, 20)
                     
                     // Algorithm Explainer (collapsible)
-                    HaggleCard {
+                    DoomsdayCard {
                         VStack(alignment: .leading, spacing: 12) {
                             HStack {
                                 Image(systemName: "function")
-                                    .foregroundColor(HaggleTheme.accent)
+                                    .foregroundColor(DoomsdayTheme.accent)
                                     .font(.caption)
                                 Text("Stress Algorithm")
                                     .font(.caption)
                                     .fontWeight(.medium)
-                                    .foregroundColor(HaggleTheme.textPrimary)
+                                    .foregroundColor(DoomsdayTheme.textPrimary)
                                 Spacer()
                                 Image(systemName: "info.circle")
-                                    .foregroundColor(HaggleTheme.textSecondary)
+                                    .foregroundColor(DoomsdayTheme.textSecondary)
                                     .font(.caption)
                             }
                             
@@ -341,20 +341,20 @@ struct MeasurementView: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 HStack(spacing: 4) {
                                     Image(systemName: "waveform.path")
-                                        .foregroundColor(HaggleTheme.textSecondary.opacity(0.7))
+                                        .foregroundColor(DoomsdayTheme.textSecondary.opacity(0.7))
                                         .font(.caption2)
                                     Text("Smoothed with EWMA (α=0.4)")
                                         .font(.caption2)
-                                        .foregroundColor(HaggleTheme.textSecondary.opacity(0.7))
+                                        .foregroundColor(DoomsdayTheme.textSecondary.opacity(0.7))
                                 }
                                 
                                 HStack(spacing: 4) {
                                     Image(systemName: "arrow.right.circle.fill")
-                                        .foregroundColor(HaggleTheme.accent)
+                                        .foregroundColor(DoomsdayTheme.accent)
                                         .font(.caption2)
                                     Text("Sent to Hal every 2 seconds")
                                         .font(.caption2)
-                                        .foregroundColor(HaggleTheme.textSecondary)
+                                        .foregroundColor(DoomsdayTheme.textSecondary)
                                 }
                             }
                         }
@@ -365,7 +365,7 @@ struct MeasurementView: View {
                     Spacer()
 
                     Button {
-                        haggleManager.disconnect()
+                        DoomsdayManager.disconnect()
                     } label: {
                         Text("Disconnect")
                             .font(.headline)
@@ -384,7 +384,7 @@ struct MeasurementView: View {
             print("📱 MeasurementView appeared - starting headless vitals monitoring")
             
             // Configure SDK
-            sdk.setApiKey(HaggleConfig.presageApiKey)
+            sdk.setApiKey(DoomsdayConfig.presageApiKey)
             sdk.setCameraPosition(.front)
             print("✅ SDK configured")
             
@@ -393,8 +393,8 @@ struct MeasurementView: View {
             vitalsProcessor.startRecording()
             print("🎥 Headless vitals processor started - camera running in background")
             
-            // Pass SDK to HaggleManager for data reading
-            haggleManager.startMeasurement(sdk: sdk)
+            // Pass SDK to DoomsdayManager for data reading
+            DoomsdayManager.startMeasurement(sdk: sdk)
             
             // Monitor SDK state
             debugTimer = Timer.scheduledTimer(withTimeInterval: 5.0, repeats: true) { _ in
@@ -412,7 +412,7 @@ struct MeasurementView: View {
             }
 #else
             print("⚠️ SmartSpectraSwiftSDK not available")
-            haggleManager.startMeasurement(sdk: nil)
+            DoomsdayManager.startMeasurement(sdk: nil)
 #endif
         }
         .onDisappear {
@@ -423,28 +423,28 @@ struct MeasurementView: View {
 #endif
             debugTimer?.invalidate()
             debugTimer = nil
-            haggleManager.stopMeasurement()
+            DoomsdayManager.stopMeasurement()
         }
     }
 
     private var stressColor: Color {
-        if haggleManager.stressScore > 70 { return HaggleTheme.danger }
-        if haggleManager.stressScore > 50 { return HaggleTheme.warn }
-        return HaggleTheme.ok
+        if DoomsdayManager.stressScore > 70 { return DoomsdayTheme.danger }
+        if DoomsdayManager.stressScore > 50 { return DoomsdayTheme.warn }
+        return DoomsdayTheme.ok
     }
     
     private var stressTrendLabel: String {
-        if haggleManager.isBaselineBuilding { return "CALIBRATING" }
-        if haggleManager.stressScore > 70 { return "HIGH" }
-        if haggleManager.stressScore > 50 { return "ELEVATED" }
+        if DoomsdayManager.isBaselineBuilding { return "CALIBRATING" }
+        if DoomsdayManager.stressScore > 70 { return "HIGH" }
+        if DoomsdayManager.stressScore > 50 { return "ELEVATED" }
         return "NORMAL"
     }
     
     private var stressTrendColor: Color {
-        if haggleManager.isBaselineBuilding { return Color.yellow }
-        if haggleManager.stressScore > 70 { return HaggleTheme.danger }
-        if haggleManager.stressScore > 50 { return HaggleTheme.warn }
-        return HaggleTheme.ok
+        if DoomsdayManager.isBaselineBuilding { return Color.yellow }
+        if DoomsdayManager.stressScore > 70 { return DoomsdayTheme.danger }
+        if DoomsdayManager.stressScore > 50 { return DoomsdayTheme.warn }
+        return DoomsdayTheme.ok
     }
 }
 
@@ -458,21 +458,21 @@ struct AlgorithmFactorRow: View {
         HStack(spacing: 8) {
             Text(label)
                 .font(.caption2)
-                .foregroundColor(HaggleTheme.textSecondary)
+                .foregroundColor(DoomsdayTheme.textSecondary)
             
             Spacer()
             
             Text(weight)
-                .font(HaggleTheme.monoFont(size: 11, weight: .semibold))
-                .foregroundColor(HaggleTheme.accent)
+                .font(DoomsdayTheme.monoFont(size: 11, weight: .semibold))
+                .foregroundColor(DoomsdayTheme.accent)
             
             Text("·")
                 .font(.caption2)
-                .foregroundColor(HaggleTheme.textSecondary.opacity(0.5))
+                .foregroundColor(DoomsdayTheme.textSecondary.opacity(0.5))
             
             Text(description)
                 .font(.caption2)
-                .foregroundColor(HaggleTheme.textSecondary.opacity(0.7))
+                .foregroundColor(DoomsdayTheme.textSecondary.opacity(0.7))
         }
     }
 }

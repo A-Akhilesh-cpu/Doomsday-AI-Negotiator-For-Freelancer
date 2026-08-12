@@ -4,17 +4,17 @@
 <dict>
   <!-- Camera permission (required for Presage & QR scanning) -->
   <key>NSCameraUsageDescription</key>
-  <string>Haggle needs camera access to scan the session QR and measure biometrics.</string>
+  <string>Doomsday needs camera access to scan the session QR and measure biometrics.</string>
 
-  <!-- Enable deep link from the web QR: haggle://&lt;sessionId&gt; -->
+  <!-- Enable deep link from the web QR: Doomsday://&lt;sessionId&gt; -->
   <key>CFBundleURLTypes</key>
   <array>
     <dict>
       <key>CFBundleURLName</key>
-      <string>com.tamuhack26.haggle</string>
+      <string>com.tamuhack26.Doomsday</string>
       <key>CFBundleURLSchemes</key>
       <array>
-        <string>haggle</string>
+        <string>Doomsday</string>
       </array>
     </dict>
   </array>

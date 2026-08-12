@@ -1,10 +1,10 @@
 import SwiftUI
 
 struct SessionConnectView: View {
-    @ObservedObject var haggleManager: HaggleManager
+    @ObservedObject var DoomsdayManager: DoomsdayManager
 
     @State private var manualSessionId: String = ""
-    @AppStorage("haggle_server_url") private var serverURLString: String = HaggleConfig.defaultServerURLString
+    @AppStorage("Doomsday_server_url") private var serverURLString: String = DoomsdayConfig.defaultServerURLString
 
     @State private var showScanner = false
     @State private var errorText: String?
@@ -17,15 +17,15 @@ struct SessionConnectView: View {
                         .padding(.top, geometry.safeAreaInsets.top > 0 ? 20 : 40)
 
                     // Server Configuration Card
-                    HaggleCard {
+                    DoomsdayCard {
                         VStack(alignment: .leading, spacing: 14) {
                             HStack(spacing: 8) {
                                 Image(systemName: "server.rack")
-                                    .foregroundColor(HaggleTheme.accent)
+                                    .foregroundColor(DoomsdayTheme.accent)
                                     .font(.title3)
                                 Text("Server Configuration")
                                     .font(.headline)
-                                    .foregroundColor(HaggleTheme.textPrimary)
+                                    .foregroundColor(DoomsdayTheme.textPrimary)
                             }
                             
                             Divider()
@@ -35,31 +35,31 @@ struct SessionConnectView: View {
                                 .textFieldStyle(.roundedBorder)
                                 .autocapitalization(.none)
                                 .keyboardType(.URL)
-                                .tint(HaggleTheme.accent)
-                                .font(HaggleTheme.monoFont(size: 14))
+                                .tint(DoomsdayTheme.accent)
+                                .font(DoomsdayTheme.monoFont(size: 14))
 
                             HStack(spacing: 6) {
                                 Image(systemName: "info.circle")
-                                    .foregroundColor(HaggleTheme.textSecondary)
+                                    .foregroundColor(DoomsdayTheme.textSecondary)
                                     .font(.caption)
                                 Text("Use your Mac's Wi‑Fi IP address, not localhost")
                                     .font(.caption2)
-                                    .foregroundColor(HaggleTheme.textSecondary)
+                                    .foregroundColor(DoomsdayTheme.textSecondary)
                             }
                         }
                         .padding(20)
                     }
 
                     // Session Connection Card
-                    HaggleCard {
+                    DoomsdayCard {
                         VStack(alignment: .leading, spacing: 14) {
                             HStack(spacing: 8) {
                                 Image(systemName: "link.circle.fill")
-                                    .foregroundColor(HaggleTheme.accent)
+                                    .foregroundColor(DoomsdayTheme.accent)
                                     .font(.title3)
                                 Text("Connect to Session")
                                     .font(.headline)
-                                    .foregroundColor(HaggleTheme.textPrimary)
+                                    .foregroundColor(DoomsdayTheme.textPrimary)
                             }
                             
                             Divider()
@@ -68,8 +68,8 @@ struct SessionConnectView: View {
                             TextField("abc-123-def", text: $manualSessionId)
                                 .textFieldStyle(.roundedBorder)
                                 .autocapitalization(.none)
-                                .tint(HaggleTheme.accent)
-                                .font(HaggleTheme.monoFont(size: 14))
+                                .tint(DoomsdayTheme.accent)
+                                .font(DoomsdayTheme.monoFont(size: 14))
 
                             HStack(spacing: 12) {
                                 Button {
@@ -96,17 +96,17 @@ struct SessionConnectView: View {
                                     .padding(.vertical, 4)
                                 }
                                 .buttonStyle(.borderedProminent)
-                                .tint(HaggleTheme.accent)
+                                .tint(DoomsdayTheme.accent)
                                 .disabled(manualSessionId.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                             }
 
-                            if let inbound = haggleManager.incomingSessionId, !inbound.isEmpty {
+                            if let inbound = DoomsdayManager.incomingSessionId, !inbound.isEmpty {
                                 HStack(spacing: 6) {
                                     Image(systemName: "checkmark.circle.fill")
-                                        .foregroundColor(HaggleTheme.ok)
+                                        .foregroundColor(DoomsdayTheme.ok)
                                     Text("Session detected: \(inbound)")
-                                        .font(HaggleTheme.monoFont(size: 12))
-                                        .foregroundColor(HaggleTheme.ok)
+                                        .font(DoomsdayTheme.monoFont(size: 12))
+                                        .foregroundColor(DoomsdayTheme.ok)
                                 }
                                 .padding(.top, 4)
                             }
@@ -117,19 +117,19 @@ struct SessionConnectView: View {
                     if let errorText {
                         HStack(spacing: 8) {
                             Image(systemName: "exclamationmark.triangle.fill")
-                                .foregroundColor(HaggleTheme.danger)
+                                .foregroundColor(DoomsdayTheme.danger)
                             Text(errorText)
-                                .foregroundColor(HaggleTheme.danger)
+                                .foregroundColor(DoomsdayTheme.danger)
                                 .font(.footnote)
                         }
                         .padding()
-                        .background(HaggleTheme.danger.opacity(0.1))
+                        .background(DoomsdayTheme.danger.opacity(0.1))
                         .cornerRadius(12)
                         .padding(.horizontal)
                     }
 
                     // Instructions card
-                    HaggleCard {
+                    DoomsdayCard {
                         VStack(alignment: .leading, spacing: 12) {
                             HStack(spacing: 8) {
                                 Image(systemName: "lightbulb.fill")
@@ -137,7 +137,7 @@ struct SessionConnectView: View {
                                     .font(.title3)
                                 Text("Quick Start")
                                     .font(.headline)
-                                    .foregroundColor(HaggleTheme.textPrimary)
+                                    .foregroundColor(DoomsdayTheme.textPrimary)
                             }
                             
                             VStack(alignment: .leading, spacing: 10) {
@@ -170,18 +170,18 @@ struct SessionConnectView: View {
         }
         .onAppear {
             // Keep manual text in sync if manager already has a session (edge case)
-            if !haggleManager.sessionId.isEmpty {
-                manualSessionId = haggleManager.sessionId
+            if !DoomsdayManager.sessionId.isEmpty {
+                manualSessionId = DoomsdayManager.sessionId
             }
         }
-        .onChangeCompat(of: haggleManager.incomingSessionId) { newValue in
+        .onChangeCompat(of: DoomsdayManager.incomingSessionId) { newValue in
             guard let newValue, !newValue.isEmpty else { return }
             manualSessionId = newValue
 
             // If server URL is configured to a real LAN host, auto-connect.
             let urlString = serverURLString.trimmingCharacters(in: .whitespacesAndNewlines)
-            if let url = URL(string: urlString), url.host != nil, urlString != HaggleConfig.defaultServerURLString {
-                haggleManager.connect(sessionId: newValue, serverURL: url)
+            if let url = URL(string: urlString), url.host != nil, urlString != DoomsdayConfig.defaultServerURLString {
+                DoomsdayManager.connect(sessionId: newValue, serverURL: url)
             }
         }
     }
@@ -193,7 +193,7 @@ struct SessionConnectView: View {
                 Circle()
                     .fill(
                         LinearGradient(
-                            colors: [HaggleTheme.accent, HaggleTheme.accent.opacity(0.6)],
+                            colors: [DoomsdayTheme.accent, DoomsdayTheme.accent.opacity(0.6)],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
                         )
@@ -206,17 +206,17 @@ struct SessionConnectView: View {
             }
             .padding(.bottom, 8)
             
-            Text("Haggle")
-                .font(HaggleTheme.titleFont(size: 48))
+            Text("Doomsday")
+                .font(DoomsdayTheme.titleFont(size: 48))
                 .foregroundColor(.white)
 
             Text("Biometric Sensor")
                 .font(.headline)
-                .foregroundColor(HaggleTheme.textSecondary)
+                .foregroundColor(DoomsdayTheme.textSecondary)
 
             Text("Real-time heart rate & breathing analysis for negotiation training")
                 .font(.subheadline)
-                .foregroundColor(HaggleTheme.textSecondary.opacity(0.8))
+                .foregroundColor(DoomsdayTheme.textSecondary.opacity(0.8))
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 20)
         }
@@ -238,7 +238,7 @@ struct SessionConnectView: View {
             return
         }
 
-        haggleManager.connect(sessionId: session, serverURL: url)
+        DoomsdayManager.connect(sessionId: session, serverURL: url)
     }
 }
 
@@ -251,17 +251,17 @@ struct InstructionRow: View {
         HStack(spacing: 12) {
             ZStack {
                 Circle()
-                    .fill(HaggleTheme.accent.opacity(0.2))
+                    .fill(DoomsdayTheme.accent.opacity(0.2))
                     .frame(width: 28, height: 28)
                 Text(number)
                     .font(.caption)
                     .fontWeight(.bold)
-                    .foregroundColor(HaggleTheme.accent)
+                    .foregroundColor(DoomsdayTheme.accent)
             }
             
             Text(text)
                 .font(.subheadline)
-                .foregroundColor(HaggleTheme.textSecondary)
+                .foregroundColor(DoomsdayTheme.textSecondary)
             
             Spacer()
         }

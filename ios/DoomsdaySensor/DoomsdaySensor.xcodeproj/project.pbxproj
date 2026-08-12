@@ -10,27 +10,27 @@
 		462DEB542F2618DA008703FD /* SocketIO in Frameworks */ = {isa = PBXBuildFile; productRef = 462DEB532F2618DA008703FD /* SocketIO */; };
 		462DEB572F261966008703FD /* SmartSpectraSwiftSDK in Frameworks */ = {isa = PBXBuildFile; productRef = 462DEB562F261966008703FD /* SmartSpectraSwiftSDK */; };
 		A0A0A0A0A0A0A0A0A0A0A0D0 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A0A0A0A0A0A0A0A0A0A0C0 /* ContentView.swift */; };
-		A0A0A0A0A0A0A0A0A0A0A0D1 /* HaggleManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A0A0A0A0A0A0A0A0A0A0C1 /* HaggleManager.swift */; };
-		A0A0A0A0A0A0A0A0A0A0A0D2 /* HaggleSensorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A0A0A0A0A0A0A0A0A0A0C2 /* HaggleSensorApp.swift */; };
+		A0A0A0A0A0A0A0A0A0A0A0D1 /* DoomsdayManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A0A0A0A0A0A0A0A0A0A0C1 /* DoomsdayManager.swift */; };
+		A0A0A0A0A0A0A0A0A0A0A0D2 /* DoomsdaySensorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A0A0A0A0A0A0A0A0A0A0C2 /* DoomsdaySensorApp.swift */; };
 		A0A0A0A0A0A0A0A0A0A0A0D3 /* MeasurementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A0A0A0A0A0A0A0A0A0A0C3 /* MeasurementView.swift */; };
 		A0A0A0A0A0A0A0A0A0A0A0D4 /* QRScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A0A0A0A0A0A0A0A0A0A0C4 /* QRScannerView.swift */; };
 		A0A0A0A0A0A0A0A0A0A0A0D5 /* SessionConnectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A0A0A0A0A0A0A0A0A0A0C5 /* SessionConnectView.swift */; };
 		A0A0A0A0A0A0A0A0A0A0A0D6 /* SessionLinkParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A0A0A0A0A0A0A0A0A0A0C6 /* SessionLinkParser.swift */; };
-		A0A0A0A0A0A0A0A0A0A0A0D7 /* HaggleConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A0A0A0A0A0A0A0A0A0A0C7 /* HaggleConfig.swift */; };
+		A0A0A0A0A0A0A0A0A0A0A0D7 /* DoomsdayConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A0A0A0A0A0A0A0A0A0A0C7 /* DoomsdayConfig.swift */; };
 		A0A0A0A0A0A0A0A0A0A0A0D8 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A0A0A0A0A0A0A0A0A0A0C8 /* Theme.swift */; };
 		A0A0A0A0A0A0A0A0A0A0A0D9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A0A0A0A0A0A0A0A0A0A0A0C9 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A0A0A0A0A0A0A0A0A0A0A0B3 /* HaggleSensor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HaggleSensor.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A0A0A0A0A0A0A0A0A0A0A0B3 /* DoomsdaySensor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DoomsdaySensor.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A0A0A0A0A0A0A0A0A0A0A0C0 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		A0A0A0A0A0A0A0A0A0A0A0C1 /* HaggleManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HaggleManager.swift; sourceTree = "<group>"; };
-		A0A0A0A0A0A0A0A0A0A0A0C2 /* HaggleSensorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HaggleSensorApp.swift; sourceTree = "<group>"; };
+		A0A0A0A0A0A0A0A0A0A0A0C1 /* DoomsdayManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoomsdayManager.swift; sourceTree = "<group>"; };
+		A0A0A0A0A0A0A0A0A0A0A0C2 /* DoomsdaySensorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoomsdaySensorApp.swift; sourceTree = "<group>"; };
 		A0A0A0A0A0A0A0A0A0A0A0C3 /* MeasurementView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeasurementView.swift; sourceTree = "<group>"; };
 		A0A0A0A0A0A0A0A0A0A0A0C4 /* QRScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRScannerView.swift; sourceTree = "<group>"; };
 		A0A0A0A0A0A0A0A0A0A0A0C5 /* SessionConnectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionConnectView.swift; sourceTree = "<group>"; };
 		A0A0A0A0A0A0A0A0A0A0A0C6 /* SessionLinkParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionLinkParser.swift; sourceTree = "<group>"; };
-		A0A0A0A0A0A0A0A0A0A0A0C7 /* HaggleConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HaggleConfig.swift; sourceTree = "<group>"; };
+		A0A0A0A0A0A0A0A0A0A0A0C7 /* DoomsdayConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoomsdayConfig.swift; sourceTree = "<group>"; };
 		A0A0A0A0A0A0A0A0A0A0A0C8 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		A0A0A0A0A0A0A0A0A0A0A0C9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A0A0A0A0A0A0A0A0A0A0A0CA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -49,29 +49,29 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		A0A0A0A0A0A0A0A0A0A0A0A1 /* HaggleSensor */ = {
+		A0A0A0A0A0A0A0A0A0A0A0A1 /* DoomsdaySensor */ = {
 			isa = PBXGroup;
 			children = (
-				A0A0A0A0A0A0A0A0A0A0A0C2 /* HaggleSensorApp.swift */,
+				A0A0A0A0A0A0A0A0A0A0A0C2 /* DoomsdaySensorApp.swift */,
 				A0A0A0A0A0A0A0A0A0A0A0C0 /* ContentView.swift */,
 				A0A0A0A0A0A0A0A0A0A0A0C5 /* SessionConnectView.swift */,
 				A0A0A0A0A0A0A0A0A0A0A0C4 /* QRScannerView.swift */,
 				A0A0A0A0A0A0A0A0A0A0A0C3 /* MeasurementView.swift */,
-				A0A0A0A0A0A0A0A0A0A0A0C1 /* HaggleManager.swift */,
+				A0A0A0A0A0A0A0A0A0A0A0C1 /* DoomsdayManager.swift */,
 				A0A0A0A0A0A0A0A0A0A0A0C6 /* SessionLinkParser.swift */,
-				A0A0A0A0A0A0A0A0A0A0A0C7 /* HaggleConfig.swift */,
+				A0A0A0A0A0A0A0A0A0A0A0C7 /* DoomsdayConfig.swift */,
 				A0A0A0A0A0A0A0A0A0A0A0C8 /* Theme.swift */,
 				A0A0A0A0A0A0A0A0A0A0A0C9 /* Assets.xcassets */,
 				A0A0A0A0A0A0A0A0A0A0A0CA /* Info.plist */,
 			);
-			name = HaggleSensor;
-			path = /Users/rtall/Projects/haggle/ios/HaggleSensor;
+			name = DoomsdaySensor;
+			path = /Users/rtall/Projects/Doomsday/ios/DoomsdaySensor;
 			sourceTree = "<absolute>";
 		};
 		A0A0A0A0A0A0A0A0A0A0A0A1A = {
 			isa = PBXGroup;
 			children = (
-				A0A0A0A0A0A0A0A0A0A0A0A1 /* HaggleSensor */,
+				A0A0A0A0A0A0A0A0A0A0A0A1 /* DoomsdaySensor */,
 				A0A0A0A0A0A0A0A0A0A0A0A2 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -79,7 +79,7 @@
 		A0A0A0A0A0A0A0A0A0A0A0A2 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A0A0A0A0A0A0A0A0A0A0A0B3 /* HaggleSensor.app */,
+				A0A0A0A0A0A0A0A0A0A0A0B3 /* DoomsdaySensor.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -87,9 +87,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A0A0A0A0A0A0A0A0A0A0A0A3 /* HaggleSensor */ = {
+		A0A0A0A0A0A0A0A0A0A0A0A3 /* DoomsdaySensor */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A0A0A0A0A0A0A0A0A0A0A0A5 /* Build configuration list for PBXNativeTarget "HaggleSensor" */;
+			buildConfigurationList = A0A0A0A0A0A0A0A0A0A0A0A5 /* Build configuration list for PBXNativeTarget "DoomsdaySensor" */;
 			buildPhases = (
 				A0A0A0A0A0A0A0A0A0A0A0B0 /* Sources */,
 				A0A0A0A0A0A0A0A0A0A0A0B1 /* Resources */,
@@ -99,9 +99,9 @@
 			);
 			dependencies = (
 			);
-			name = HaggleSensor;
-			productName = HaggleSensor;
-			productReference = A0A0A0A0A0A0A0A0A0A0A0B3 /* HaggleSensor.app */;
+			name = DoomsdaySensor;
+			productName = DoomsdaySensor;
+			productReference = A0A0A0A0A0A0A0A0A0A0A0B3 /* DoomsdaySensor.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -118,7 +118,7 @@
 					};
 				};
 			};
-			buildConfigurationList = A0A0A0A0A0A0A0A0A0A0A0A4 /* Build configuration list for PBXProject "HaggleSensor" */;
+			buildConfigurationList = A0A0A0A0A0A0A0A0A0A0A0A4 /* Build configuration list for PBXProject "DoomsdaySensor" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -135,7 +135,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A0A0A0A0A0A0A0A0A0A0A0A3 /* HaggleSensor */,
+				A0A0A0A0A0A0A0A0A0A0A0A3 /* DoomsdaySensor */,
 			);
 		};
 /* End PBXProject section */
@@ -156,14 +156,14 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A0A0A0A0A0A0A0A0A0A0A0D2 /* HaggleSensorApp.swift in Sources */,
+				A0A0A0A0A0A0A0A0A0A0A0D2 /* DoomsdaySensorApp.swift in Sources */,
 				A0A0A0A0A0A0A0A0A0A0A0D0 /* ContentView.swift in Sources */,
 				A0A0A0A0A0A0A0A0A0A0A0D5 /* SessionConnectView.swift in Sources */,
 				A0A0A0A0A0A0A0A0A0A0A0D4 /* QRScannerView.swift in Sources */,
 				A0A0A0A0A0A0A0A0A0A0A0D3 /* MeasurementView.swift in Sources */,
-				A0A0A0A0A0A0A0A0A0A0A0D1 /* HaggleManager.swift in Sources */,
+				A0A0A0A0A0A0A0A0A0A0A0D1 /* DoomsdayManager.swift in Sources */,
 				A0A0A0A0A0A0A0A0A0A0A0D6 /* SessionLinkParser.swift in Sources */,
-				A0A0A0A0A0A0A0A0A0A0A0D7 /* HaggleConfig.swift in Sources */,
+				A0A0A0A0A0A0A0A0A0A0A0D7 /* DoomsdayConfig.swift in Sources */,
 				A0A0A0A0A0A0A0A0A0A0A0D8 /* Theme.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -213,7 +213,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MARKETING_VERSION = 0.1.0;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.tamuhack26.hagglesensor;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tamuhack26.Doomsdaysensor;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_VERSION = 5.0;
@@ -260,7 +260,7 @@
 				INFOPLIST_FILE = Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MARKETING_VERSION = 0.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.tamuhack26.hagglesensor;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tamuhack26.Doomsdaysensor;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
@@ -286,7 +286,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.tamuhack26.hagglesensor;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tamuhack26.Doomsdaysensor;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -311,7 +311,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.tamuhack26.hagglesensor;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tamuhack26.Doomsdaysensor;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -323,7 +323,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A0A0A0A0A0A0A0A0A0A0A0A4 /* Build configuration list for PBXProject "HaggleSensor" */ = {
+		A0A0A0A0A0A0A0A0A0A0A0A4 /* Build configuration list for PBXProject "DoomsdaySensor" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A0A0A0A0A0A0A0A0A0A0A0A6 /* Debug */,
@@ -332,7 +332,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		A0A0A0A0A0A0A0A0A0A0A0A5 /* Build configuration list for PBXNativeTarget "HaggleSensor" */ = {
+		A0A0A0A0A0A0A0A0A0A0A0A5 /* Build configuration list for PBXNativeTarget "DoomsdaySensor" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A0A0A0A0A0A0A0A0A0A0A0A8 /* Debug */,

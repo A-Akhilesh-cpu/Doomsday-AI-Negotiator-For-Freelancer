@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A0A0A0A0A0A0A0A0A0A0A0A3"
-               BuildableName = "HaggleSensor.app"
-               BlueprintName = "HaggleSensor"
-               ReferencedContainer = "container:HaggleSensor.xcodeproj">
+               BuildableName = "DoomsdaySensor.app"
+               BlueprintName = "DoomsdaySensor"
+               ReferencedContainer = "container:DoomsdaySensor.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -45,9 +45,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A0A0A0A0A0A0A0A0A0A0A0A3"
-            BuildableName = "HaggleSensor.app"
-            BlueprintName = "HaggleSensor"
-            ReferencedContainer = "container:HaggleSensor.xcodeproj">
+            BuildableName = "DoomsdaySensor.app"
+            BlueprintName = "DoomsdaySensor"
+            ReferencedContainer = "container:DoomsdaySensor.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -62,9 +62,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A0A0A0A0A0A0A0A0A0A0A0A3"
-            BuildableName = "HaggleSensor.app"
-            BlueprintName = "HaggleSensor"
-            ReferencedContainer = "container:HaggleSensor.xcodeproj">
+            BuildableName = "DoomsdaySensor.app"
+            BlueprintName = "DoomsdaySensor"
+            ReferencedContainer = "container:DoomsdaySensor.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

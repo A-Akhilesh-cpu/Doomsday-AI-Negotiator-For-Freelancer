@@ -9,7 +9,7 @@ import SocketIO
 import SmartSpectraSwiftSDK
 #endif
 
-final class HaggleManager: ObservableObject {
+final class DoomsdayManager: ObservableObject {
     // MARK: - Public state (UI)
     @Published var sessionId: String = ""
     @Published var isConnected: Bool = false
@@ -26,7 +26,7 @@ final class HaggleManager: ObservableObject {
     @Published var isBlinking: Bool = false
 
     @Published var isBaselineBuilding: Bool = true
-    @Published var baselineProgressText: String = "0s / \(Int(HaggleConfig.baselineDuration))s"
+    @Published var baselineProgressText: String = "0s / \(Int(DoomsdayConfig.baselineDuration))s"
     private var lastCalibrationState: Bool = true // Track to send updates on change
     private var lastCalibrationUpdateTime: TimeInterval = 0 // Throttle updates
 
@@ -63,9 +63,9 @@ final class HaggleManager: ObservableObject {
     private var baselineBR: Double?
 
     // MARK: - Deep link handling
-    /// Called by the app when opened via `haggle://...`
+    /// Called by the app when opened via `Doomsday://...`
     func handleIncomingURL(_ url: URL) {
-        guard url.scheme?.lowercased() == "haggle" else { return }
+        guard url.scheme?.lowercased() == "Doomsday" else { return }
         let raw = url.absoluteString
         if let parsed = SessionLinkParser.parseSessionId(from: raw) {
             DispatchQueue.main.async {
@@ -95,7 +95,7 @@ final class HaggleManager: ObservableObject {
             config: [
                 .log(true),
                 .compress,
-                .path(HaggleConfig.socketPath),
+                .path(DoomsdayConfig.socketPath),
                 .reconnects(true),
                 .reconnectAttempts(-1),
                 .reconnectWait(1),
@@ -172,9 +172,9 @@ final class HaggleManager: ObservableObject {
 #if canImport(SmartSpectraSwiftSDK)
         if let smartSdk = sdk as? SmartSpectraSwiftSDK {
             self.sdk = smartSdk
-            print("✅ HaggleManager: SDK instance assigned")
+            print("✅ DoomsdayManager: SDK instance assigned")
         } else {
-            print("⚠️ HaggleManager: No SDK instance provided")
+            print("⚠️ DoomsdayManager: No SDK instance provided")
         }
 #endif
         startTransmitLoop()
@@ -212,7 +212,7 @@ final class HaggleManager: ObservableObject {
 
     private func bootstrapBiometricsEndpoint(baseURL: URL) {
         guard var comps = URLComponents(url: baseURL, resolvingAgainstBaseURL: false) else { return }
-        comps.path = HaggleConfig.biometricsBootstrapPath
+        comps.path = DoomsdayConfig.biometricsBootstrapPath
         guard let url = comps.url else { return }
 
         var req = URLRequest(url: url)
@@ -226,7 +226,7 @@ final class HaggleManager: ObservableObject {
 
     private func startTransmitLoop() {
         transmitTimer?.invalidate()
-        transmitTimer = Timer.scheduledTimer(withTimeInterval: HaggleConfig.transmitInterval, repeats: true) { [weak self] _ in
+        transmitTimer = Timer.scheduledTimer(withTimeInterval: DoomsdayConfig.transmitInterval, repeats: true) { [weak self] _ in
             self?.tick()
         }
         RunLoop.main.add(transmitTimer!, forMode: .common)
@@ -252,7 +252,7 @@ final class HaggleManager: ObservableObject {
 
         // Transmit biometric data only when connected and quality is acceptable.
         guard isConnected, joinedSessionRoom, !sessionId.isEmpty else { return }
-        guard confidence >= HaggleConfig.minConfidenceToTransmit else { return }
+        guard confidence >= DoomsdayConfig.minConfidenceToTransmit else { return }
         guard heartRate > 0, breathingRate > 0 else { return }
 
         sendBiometricUpdate()
@@ -296,8 +296,8 @@ final class HaggleManager: ObservableObject {
         stressScore = 50
         smoothedStress = 50.0 // Reset EWMA
         isBaselineBuilding = true
-        baselineProgressText = "0s / \(Int(HaggleConfig.baselineDuration))s"
-        print("🔄 Baseline reset - calibration will take \(Int(HaggleConfig.baselineDuration)) seconds")
+        baselineProgressText = "0s / \(Int(DoomsdayConfig.baselineDuration))s"
+        print("🔄 Baseline reset - calibration will take \(Int(DoomsdayConfig.baselineDuration)) seconds")
     }
 
     private func updateBaselineAndStress() {
@@ -305,7 +305,7 @@ final class HaggleManager: ObservableObject {
         let previousCalibrationState = isBaselineBuilding
 
         // Only collect baseline samples from "good" measurements.
-        let isValid = heartRate > 0 && breathingRate > 0 && confidence >= HaggleConfig.minConfidenceToTransmit
+        let isValid = heartRate > 0 && breathingRate > 0 && confidence >= DoomsdayConfig.minConfidenceToTransmit
         if isValid {
             if baselineStartAt == nil {
                 baselineStartAt = now
@@ -339,10 +339,10 @@ final class HaggleManager: ObservableObject {
         }
 
         let elapsed = max(0, now - start)
-        baselineProgressText = "\(Int(elapsed))s / \(Int(HaggleConfig.baselineDuration))s"
+        baselineProgressText = "\(Int(elapsed))s / \(Int(DoomsdayConfig.baselineDuration))s"
 
-        let hasEnoughTime = elapsed >= HaggleConfig.baselineDuration
-        let hasEnoughSamples = baselineSamples.count >= HaggleConfig.baselineMinSamples
+        let hasEnoughTime = elapsed >= DoomsdayConfig.baselineDuration
+        let hasEnoughSamples = baselineSamples.count >= DoomsdayConfig.baselineMinSamples
 
         isBaselineBuilding = !(hasEnoughTime || hasEnoughSamples)
 

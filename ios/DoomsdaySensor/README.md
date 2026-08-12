@@ -1,6 +1,6 @@
-# HaggleSensor (iOS) — Web Integration
+# DoomsdaySensor (iOS) — Web Integration
 
-This folder contains the **iOS-side implementation** that streams biometrics to the Haggle web app over **Socket.IO**.
+This folder contains the **iOS-side implementation** that streams biometrics to the Doomsday web app over **Socket.IO**.
 
 ## Contract (must match the web app)
 
@@ -34,7 +34,7 @@ For local testing, set the server URL to your Mac’s LAN IP:
 1. Start the web app: `cd web && npm run dev`
 2. In the web app, start a session and open “Connect iPhone” to view the QR code
 3. In the iOS app:
-   - Scan the QR (supports `haggle://<sessionId>` and `haggle://session/<sessionId>`) **or**
+   - Scan the QR (supports `Doomsday://<sessionId>` and `Doomsday://session/<sessionId>`) **or**
    - Paste the session id manually
    - Ensure the server URL is your Mac IP (see note above)
 4. Tap **Connect**
@@ -43,7 +43,7 @@ For local testing, set the server URL to your Mac’s LAN IP:
 
 Open the included Xcode project:
 
-- `ios/HaggleSensor/HaggleSensor.xcodeproj`
+- `ios/DoomsdaySensor/DoomsdaySensor.xcodeproj`
 
 Then in Xcode:
 
@@ -57,30 +57,30 @@ Add Swift Package dependencies:
 - Socket.IO client: `https://github.com/socketio/socket.io-client-swift`
 - Presage SmartSpectra: `https://github.com/Presage-Security/SmartSpectra`
 
-Add camera permission + URL scheme to your target’s `Info.plist` (or paste from `ios/HaggleSensor/Info.plist`):
+Add camera permission + URL scheme to your target’s `Info.plist` (or paste from `ios/DoomsdaySensor/Info.plist`):
 
 ```xml
 <key>NSCameraUsageDescription</key>
-<string>Haggle needs camera access to scan the session QR and measure biometrics.</string>
+<string>Doomsday needs camera access to scan the session QR and measure biometrics.</string>
 
 <key>CFBundleURLTypes</key>
 <array>
   <dict>
     <key>CFBundleURLSchemes</key>
     <array>
-      <string>haggle</string>
+      <string>Doomsday</string>
     </array>
   </dict>
 </array>
 ```
 
-Then set your Presage API key in `HaggleConfig.swift`.
+Then set your Presage API key in `DoomsdayConfig.swift`.
 
 ## QR deep link behavior (Camera app)
 
-The web QR encodes `haggle://{sessionId}`. Once this iOS app is installed on a phone:
+The web QR encodes `Doomsday://{sessionId}`. Once this iOS app is installed on a phone:
 
-- iPhone Camera → scan QR → tap “Open in HaggleSensor”
+- iPhone Camera → scan QR → tap “Open in DoomsdaySensor”
 - The app will open and pre-fill the session id automatically
 
 ## Getting it on a phone without the App Store

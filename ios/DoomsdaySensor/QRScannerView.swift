@@ -34,7 +34,7 @@ struct QRScannerView: View {
                         .stroke(Color.white.opacity(0.8), lineWidth: 3)
                         .frame(width: 260, height: 260)
                         .overlay(
-                            Text("Scan Haggle QR")
+                            Text("Scan Doomsday QR")
                                 .foregroundColor(.white.opacity(0.9))
                                 .padding(.top, 290),
                             alignment: .top
@@ -45,7 +45,7 @@ struct QRScannerView: View {
                 VStack(spacing: 14) {
                     Text("Camera access is required")
                         .font(.headline)
-                    Text("Enable camera permission in Settings to scan the Haggle QR code.")
+                    Text("Enable camera permission in Settings to scan the Doomsday QR code.")
                         .font(.subheadline)
                         .foregroundColor(.secondary)
                         .multilineTextAlignment(.center)

@@ -3,8 +3,8 @@ import Foundation
 enum SessionLinkParser {
     /// Parse session ID and optional server URL from QR code or deep link
     /// Expected formats:
-    /// - `haggle://SESSION_ID?server=http://host:port` (new: includes server)
-    /// - `haggle://SESSION_ID` (legacy: session only)
+    /// - `Doomsday://SESSION_ID?server=http://host:port` (new: includes server)
+    /// - `Doomsday://SESSION_ID` (legacy: session only)
     /// - `SESSION_ID` (plain text fallback)
     static func parseSessionId(from raw: String) -> String? {
         return parse(from: raw).sessionId
@@ -15,7 +15,7 @@ enum SessionLinkParser {
         guard !trimmed.isEmpty else { return (nil, nil) }
         
         // Raw id fallback (no protocol)
-        if !trimmed.lowercased().hasPrefix("haggle://") {
+        if !trimmed.lowercased().hasPrefix("Doomsday://") {
             return (trimmed, nil)
         }
         
@@ -27,10 +27,10 @@ enum SessionLinkParser {
         // Extract session ID (from host or path)
         var sessionId: String? = nil
         if let host = url.host, !host.isEmpty {
-            // Format: haggle://SESSION_ID or haggle://SESSION_ID?server=...
+            // Format: Doomsday://SESSION_ID or Doomsday://SESSION_ID?server=...
             sessionId = host
         } else if let path = url.path.split(separator: "/").first, !path.isEmpty {
-            // Format: haggle:///session/SESSION_ID
+            // Format: Doomsday:///session/SESSION_ID
             sessionId = String(path)
         }
         
